@@ -66,7 +66,7 @@
     /* Hero */
     .hero {
       position: relative;
-      padding: 56px 0 44px;
+      padding: 28px 0 44px;
       background: linear-gradient(155deg, #162742 0%, #1E4D92 58%, #9B363B 100%);
       color: #FFFFFF;
       overflow: hidden;
@@ -85,6 +85,14 @@
       z-index: 1;
     }
 
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
     .badge {
       display: inline-block;
       padding: 6px 14px;
@@ -95,7 +103,34 @@
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      margin-bottom: 18px;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.8);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .lang-btn.active {
+      background: #FFFFFF;
+      color: #162742;
     }
 
     .hero h1 {
@@ -117,7 +152,7 @@
     .hero-lead {
       font-size: 1.04rem;
       color: rgba(255, 255, 255, 0.86);
-      max-width: 620px;
+      max-width: 640px;
       margin-bottom: 28px;
     }
 
@@ -359,6 +394,10 @@
       line-height: 1.55;
     }
 
+    body[data-lang="en"] .lyric-ko {
+      display: none;
+    }
+
     /* Video Card */
     .video-card {
       background: linear-gradient(135deg, #18202C 0%, #273447 100%);
@@ -394,7 +433,7 @@
 
     @media (max-width: 600px) {
       .hero {
-        padding: 44px 0 36px;
+        padding: 24px 0 36px;
       }
       .facts-grid {
         grid-template-columns: 1fr;
@@ -407,22 +446,28 @@
     }
   </style>
 </head>
-<body>
+<body data-lang="ko">
 
   <header class="hero">
     <div class="container hero-inner">
-      <span class="badge">1987 · Seoul Olympic Spirit</span>
+      <div class="top-bar">
+        <span class="badge">1987 · Seoul Olympic Spirit</span>
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button class="lang-btn active" type="button" data-set-lang="ko">한국어</button>
+          <button class="lang-btn" type="button" data-set-lang="en">English</button>
+        </div>
+      </div>
       <h1>KOREA</h1>
-      <p class="hero-artists">레슬리 만도키 (Leslie Mandoki) &amp; 에바 선 (Eva Sun / 체프레기 에바)</p>
-      <p class="hero-lead">
+      <p class="hero-artists" data-i18n="heroArtists">레슬리 만도키 (Leslie Mandoki) &amp; 에바 선 (Eva Sun / 체프레기 에바)</p>
+      <p class="hero-lead" data-i18n="heroLead">
         한국과 헝가리의 정식 국교가 맺어지기도 전,<br />
         노래가 먼저 서울에 닿아 88올림픽의 설렘을 함께했던 명곡 이야기입니다.
       </p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="https://youtube.com/shorts/aBLa7rl8X98?si=vNS4mzDBxim_7wkM" target="_blank" rel="noopener noreferrer">
+        <a class="btn btn-primary" href="https://youtube.com/shorts/aBLa7rl8X98?si=vNS4mzDBxim_7wkM" target="_blank" rel="noopener noreferrer" data-i18n="btnVideo">
           ▶ 유튜브 쇼츠 영상 보기
         </a>
-        <a class="btn btn-secondary" href="#lyrics">
+        <a class="btn btn-secondary" href="#lyrics" data-i18n="btnLyrics">
           가사 &amp; 해석 보기
         </a>
       </div>
@@ -433,23 +478,23 @@
 
     <!-- Key Info -->
     <div class="cover-card">
-      <img src="og-image.png" alt="88서울올림픽 시절의 감성을 담은 KOREA 일러스트" />
+      <img src="og-image.png" alt="KOREA 1987 retro Seoul illustration" />
       <dl class="facts-grid">
         <div class="fact-item">
-          <dt>발표</dt>
-          <dd>1987년 싱글 (1988년 앨범 수록)</dd>
+          <dt data-i18n="factReleaseLabel">발표</dt>
+          <dd data-i18n="factReleaseVal">1987년 싱글 (1988년 앨범 수록)</dd>
         </div>
         <div class="fact-item">
-          <dt>아티스트</dt>
-          <dd>레슬리 만도키(서독) &amp; 에바 선(헝가리)</dd>
+          <dt data-i18n="factArtistsLabel">아티스트</dt>
+          <dd data-i18n="factArtistsVal">레슬리 만도키(서독) &amp; 에바 선(헝가리)</dd>
         </div>
         <div class="fact-item">
-          <dt>작곡·프로듀싱</dt>
-          <dd>레슬리 만도키, 라슬로 벤케르</dd>
+          <dt data-i18n="factCreditsLabel">작곡·프로듀싱</dt>
+          <dd data-i18n="factCreditsVal">레슬리 만도키, 라슬로 벤케르</dd>
         </div>
         <div class="fact-item">
-          <dt>88올림픽과의 인연</dt>
-          <dd>공식 주제가는 아니지만, 88 서울국제가요제 무대에서 열창된 대표 축하곡</dd>
+          <dt data-i18n="factOlympicLabel">88올림픽과의 인연</dt>
+          <dd data-i18n="factOlympicVal">공식 주제가는 아니지만, 88 서울국제가요제 무대에서 열창된 대표 축하곡</dd>
         </div>
       </dl>
     </div>
@@ -457,11 +502,11 @@
     <!-- Behind Story -->
     <section>
       <div class="section-label">Behind Story</div>
-      <h2>국교도 없던 나라에서 '코리아'를 부른 두 사람</h2>
+      <h2 data-i18n="storyHeading">국교도 없던 나라에서 '코리아'를 부른 두 사람</h2>
       <div class="story-list">
         <article class="card">
-          <h3>🎤 1986년 서울국제가요제의 운명적인 만남</h3>
-          <p>
+          <h3 data-i18n="story1Title">🎤 1986년 서울국제가요제의 운명적인 만남</h3>
+          <p data-i18n="story1Body">
             헝가리 부다페스트 출신의 <strong>레슬리 만도키</strong>는 공산 정권을 피해 1975년 서독으로 망명한 뒤,
             유명 디스코 그룹 ‘징기스칸(Dschinghis Khan)’ 멤버로 활약했습니다.
             그리고 헝가리 국민 밴드 ‘뉴턴 패밀리(Neoton Família)’의 보컬 <strong>에바 선(체프레기 에바)</strong>은
@@ -471,8 +516,8 @@
         </article>
 
         <article class="card">
-          <h3>✈️ 비자와 한국어 가사에 얽힌 비밀</h3>
-          <p>
+          <h3 data-i18n="story2Title">✈️ 비자와 한국어 가사에 얽힌 비밀</h3>
+          <p data-i18n="story2Body">
             당시 헝가리는 소련 영향권에 있어 한국과 국교가 없었습니다(정식 수교는 1989년 2월 1일).
             그래서 에바 일행은 겉으로는 일본 공연을 간다고 하고 부다페스트의 일본대사관을 통해 비자를 신청해,
             비행기를 갈아타던 암스테르담에서야 한국 비자를 손에 쥐었다고 합니다.
@@ -482,8 +527,8 @@
         </article>
 
         <article class="card">
-          <h3>🌏 아리랑 버전부터 아시아 각국의 리메이크까지</h3>
-          <p>
+          <h3 data-i18n="story3Title">🌏 아리랑 버전부터 아시아 각국의 리메이크까지</h3>
+          <p data-i18n="story3Body">
             경쾌한 80년대 유로 디스코·신스팝 사운드 위에 한국 시장을 겨냥해 아리랑 선율을 녹여낸
             7분 40초짜리 <strong>‘Special Arirang Version’</strong> 음반까지 발매됐습니다.
             이 곡은 헝가리 국영 음반사에서도 정식 출시됐으며, 일본의 ‘소녀대’를 비롯해 홍콩·말레이시아에서도
@@ -497,8 +542,8 @@
     <!-- 2026 Reflection -->
     <section>
       <div class="reflection">
-        <h3>✨ 1986년에서 2026년 대한민국을 그린 듯한 가사</h3>
-        <p>
+        <h3 data-i18n="refTitle">✨ 1986년에서 2026년 대한민국을 그린 듯한 가사</h3>
+        <p data-i18n="refBody">
           원래 이 노래는 1984년 LA 올림픽에 이어 1988년 서울에서 올림픽이 열리는 설렘과 장거리 연인의 마음을 담은 곡입니다.
           그런데 40년이 흐른 <strong>2026년</strong>에 다시 들어 보면, 놀라운 경제·문화 성장을 이룬 오늘날 대한민국의 모습을 미리 그려 놓은 것처럼 들립니다.
         </p>
@@ -513,8 +558,8 @@
 
     <!-- Lyrics -->
     <section id="lyrics">
-      <div class="section-label">Lyrics &amp; Translation</div>
-      <h2>전체 가사 및 한글 해석</h2>
+      <div class="section-label" data-i18n="lyricsLabel">Lyrics &amp; Translation</div>
+      <h2 data-i18n="lyricsHeading">전체 가사 및 한글 해석</h2>
       <div class="lyrics-box">
 
         <div class="verse-block">
@@ -612,10 +657,10 @@
     <section>
       <div class="video-card">
         <div>
-          <h3>🎬 영상으로 이야기와 노래 함께 보기</h3>
-          <p>오늘도소소하게 · 「국교도 없던 나라에서 코리아를 부른 두 사람」 (0:56)</p>
+          <h3 data-i18n="videoTitle">🎬 영상으로 이야기와 노래 함께 보기</h3>
+          <p data-i18n="videoDesc">오늘도소소하게 · 「국교도 없던 나라에서 코리아를 부른 두 사람」 (0:56)</p>
         </div>
-        <a class="btn btn-primary" href="https://youtube.com/shorts/aBLa7rl8X98?si=vNS4mzDBxim_7wkM" target="_blank" rel="noopener noreferrer">
+        <a class="btn btn-primary" href="https://youtube.com/shorts/aBLa7rl8X98?si=vNS4mzDBxim_7wkM" target="_blank" rel="noopener noreferrer" data-i18n="videoBtn">
           유튜브에서 바로 보기 →
         </a>
       </div>
@@ -628,6 +673,111 @@
       <p>Leslie Mandoki &amp; Eva Sun — 〈Korea〉 (1987) · 1986–2026</p>
     </div>
   </footer>
+
+  <script>
+    const translations = {
+      ko: {
+        title: "KOREA (1987) — 레슬리 만도키 & 에바 선 | 88서울올림픽의 노래",
+        heroArtists: "레슬리 만도키 (Leslie Mandoki) &amp; 에바 선 (Eva Sun / 체프레기 에바)",
+        heroLead: "한국과 헝가리의 정식 국교가 맺어지기도 전,<br />노래가 먼저 서울에 닿아 88올림픽의 설렘을 함께했던 명곡 이야기입니다.",
+        btnVideo: "▶ 유튜브 쇼츠 영상 보기",
+        btnLyrics: "가사 &amp; 해석 보기",
+        factReleaseLabel: "발표",
+        factReleaseVal: "1987년 싱글 (1988년 앨범 수록)",
+        factArtistsLabel: "아티스트",
+        factArtistsVal: "레슬리 만도키(서독) &amp; 에바 선(헝가리)",
+        factCreditsLabel: "작곡·프로듀싱",
+        factCreditsVal: "레슬리 만도키, 라슬로 벤케르",
+        factOlympicLabel: "88올림픽과의 인연",
+        factOlympicVal: "공식 주제가는 아니지만, 88 서울국제가요제 무대에서 열창된 대표 축하곡",
+        storyHeading: "국교도 없던 나라에서 '코리아'를 부른 두 사람",
+        story1Title: "🎤 1986년 서울국제가요제의 운명적인 만남",
+        story1Body: "헝가리 부다페스트 출신의 <strong>레슬리 만도키</strong>는 공산 정권을 피해 1975년 서독으로 망명한 뒤, 유명 디스코 그룹 ‘징기스칸(Dschinghis Khan)’ 멤버로 활약했습니다. 그리고 헝가리 국민 밴드 ‘뉴턴 패밀리(Neoton Família)’의 보컬 <strong>에바 선(체프레기 에바)</strong>은 1986년 MBC 서울국제가요제에 초청받아 서울을 찾았습니다. 두 사람은 이 가요제에서 만나 인연을 맺었고, 한국과 서울올림픽을 향한 마음을 담아 1987년 듀엣곡 〈Korea〉를 발표했습니다.",
+        story2Title: "✈️ 비자와 한국어 가사에 얽힌 비밀",
+        story2Body: "당시 헝가리는 소련 영향권에 있어 한국과 국교가 없었습니다(정식 수교는 1989년 2월 1일). 그래서 에바 일행은 겉으로는 일본 공연을 간다고 하고 부다페스트의 일본대사관을 통해 비자를 신청해, 비행기를 갈아타던 암스테르담에서야 한국 비자를 손에 쥐었다고 합니다. 무엇보다 부다페스트에는 한국 대사관이 없었기에, 한국어 노래를 부르기 위해 도움을 청한 곳이 북한 대사관이었다는 일화를 에바 본인이 직접 전하기도 했습니다.",
+        story3Title: "🌏 아리랑 버전부터 아시아 각국의 리메이크까지",
+        story3Body: "경쾌한 80년대 유로 디스코·신스팝 사운드 위에 한국 시장을 겨냥해 아리랑 선율을 녹여낸 7분 40초짜리 <strong>‘Special Arirang Version’</strong> 음반까지 발매됐습니다. 이 곡은 헝가리 국영 음반사에서도 정식 출시됐으며, 일본의 ‘소녀대’를 비롯해 홍콩·말레이시아에서도 커버곡이 나올 만큼 아시아 전역에서 큰 사랑을 받았습니다. 1988년 서울올림픽 공식 문화행사였던 〈88 MBC 서울국제가요제〉 세종문화회관 무대에도 두 사람이 함께 올라 이 노래를 불렀습니다.",
+        refTitle: "✨ 1986년에서 2026년 대한민국을 그린 듯한 가사",
+        refBody: "원래 이 노래는 1984년 LA 올림픽에 이어 1988년 서울에서 올림픽이 열리는 설렘과 장거리 연인의 마음을 담은 곡입니다. 그런데 40년이 흐른 <strong>2026년</strong>에 다시 들어 보면, 놀라운 경제·문화 성장을 이룬 오늘날 대한민국의 모습을 미리 그려 놓은 것처럼 들립니다.",
+        lyricsLabel: "Lyrics &amp; Translation",
+        lyricsHeading: "전체 가사 및 한글 해석",
+        videoTitle: "🎬 영상으로 이야기와 노래 함께 보기",
+        videoDesc: "오늘도소소하게 · 「국교도 없던 나라에서 코리아를 부른 두 사람」 (0:56)",
+        videoBtn: "유튜브에서 바로 보기 →"
+      },
+      en: {
+        title: "KOREA (1987) — Leslie Mandoki & Eva Sun | The 1988 Seoul Olympics Tribute",
+        heroArtists: "Leslie Mandoki &amp; Eva Sun (Éva Csepregi)",
+        heroLead: "Before South Korea and Hungary even had formal diplomatic ties,<br />this song reached Seoul first — capturing the joy and anticipation of the 1988 Seoul Olympics.",
+        btnVideo: "▶ Watch YouTube Shorts",
+        btnLyrics: "Read Full Lyrics",
+        factReleaseLabel: "Released",
+        factReleaseVal: "1987 Single (1988 album Strangers in a Paradise)",
+        factArtistsLabel: "Artists",
+        factArtistsVal: "Leslie Mandoki (West Germany) &amp; Eva Sun (Hungary)",
+        factCreditsLabel: "Written &amp; Produced by",
+        factCreditsVal: "Leslie Mandoki, Laszlo Bencker",
+        factOlympicLabel: "1988 Seoul Olympics",
+        factOlympicVal: "Not the official theme, yet an iconic celebratory hit performed at the 1988 Seoul International Song Festival",
+        storyHeading: "Singing 'Korea' Before Diplomatic Relations Existed",
+        story1Title: "🎤 A Fateful Meeting at the 1986 Seoul Song Festival",
+        story1Body: "Born in Budapest, <strong>Leslie Mandoki</strong> fled communist Hungary to West Germany in 1975 and rose to fame with the hit disco group <em>Dschinghis Khan</em>. Meanwhile, <strong>Eva Sun (Éva Csepregi)</strong>, lead singer of Hungary's beloved band <em>Neoton Família</em>, was invited to the 1986 MBC Seoul International Song Festival. Their meeting in Seoul sparked a lifelong bond and inspired their 1987 duet dedicated to Korea and the upcoming Seoul Olympics.",
+        story2Title: "✈️ Secret Visas and an Unexpected Korean Coach",
+        story2Body: "In 1986, Hungary belonged to the Eastern Bloc and had no diplomatic ties with South Korea (formal relations began on Feb 1, 1989). Eva's team officially told authorities they were traveling to Japan, obtained South Korean visas through the Japanese Embassy in Budapest, and picked them up during a layover in Amsterdam. Without a South Korean embassy in Budapest, Eva later shared that they even asked the North Korean embassy for help learning Korean lyrics.",
+        story3Title: "🌏 From the 'Special Arirang Version' to Covers Across Asia",
+        story3Body: "Blending upbeat 1980s Euro-disco and synth-pop with Korea's traditional folk melody, a 7-minute-40-second <strong>'Special Arirang Version'</strong> was released in Korea, while Hungary's state label Hungaroton also issued the record. It became a sensation across Asia—covered in Japan (Shohjo-Tai), Hong Kong, and Malaysia—and the duo performed it live at Seoul's Sejong Center during the 1988 Olympic cultural festival.",
+        refTitle: "✨ Lyrics That Sound Like a Prophecy for Korea in 2026",
+        refBody: "Originally written about the excitement of passing the Olympic torch from Los Angeles (1984) to Seoul (1988) and a long-distance romance, listening again 40 years later in <strong>2026</strong> makes lines like <em>\"We're all in fast forward\"</em> and <em>\"When the sun comes up in Korea\"</em> feel like a vivid portrait of modern Korea's remarkable rise.",
+        lyricsLabel: "Full Lyrics",
+        lyricsHeading: "Original English Lyrics",
+        videoTitle: "🎬 Watch the Story &amp; Song",
+        videoDesc: "YouTube Shorts · \"Two Singers Who Sang 'Korea' Without Diplomatic Ties\" (0:56)",
+        videoBtn: "Watch on YouTube →"
+      }
+    };
+
+    function applyLanguage(lang, updateUrl = true) {
+      const safeLang = lang === "en" ? "en" : "ko";
+      const dict = translations[safeLang];
+      document.documentElement.lang = safeLang;
+      document.body.setAttribute("data-lang", safeLang);
+      document.title = dict.title;
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key] !== undefined) {
+          el.innerHTML = dict[key];
+        }
+      });
+
+      document.querySelectorAll("[data-set-lang]").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-set-lang") === safeLang);
+      });
+
+      if (updateUrl && window.history && window.history.replaceState) {
+        const url = new URL(window.location.href);
+        url.searchParams.set("lang", safeLang);
+        window.history.replaceState({}, "", url.toString());
+      }
+    }
+
+    document.querySelectorAll("[data-set-lang]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        applyLanguage(btn.getAttribute("data-set-lang"));
+      });
+    });
+
+    (function initLanguage() {
+      const params = new URLSearchParams(window.location.search);
+      const paramLang = params.get("lang");
+      if (paramLang === "en" || paramLang === "ko") {
+        applyLanguage(paramLang, false);
+        return;
+      }
+      const browserLang = (navigator.language || "").toLowerCase();
+      applyLanguage(browserLang.startsWith("ko") ? "ko" : "en", false);
+    })();
+  </script>
 
 </body>
 </html>
